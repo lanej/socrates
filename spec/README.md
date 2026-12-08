@@ -3,7 +3,7 @@
 **Purpose:** Understand a problem, establish what a real resolution would mean, and only then choose an approach. A valid result can be a justified decision **not** to change anything.
 
 **Required behavior:**
-- Establish the affected problem and its consequences; distinguish observed symptoms from assumed causes.
+- Research the affected problem and competing causes with available evidence; preserve provenance for consequential observations and distinguish them from assumptions.
 - Define observable, solution-independent success conditions before evaluating interventions.
 - Compare approaches against those outcomes, including existing behavior and no new change; revisit earlier conclusions when evidence contradicts them.
 - Ask only questions whose different answers could change a consequential decision. Do not ask the user for facts directly inspectable by the host.
