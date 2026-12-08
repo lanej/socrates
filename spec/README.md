@@ -5,6 +5,7 @@
 **Required behavior:**
 - Distinguish desired outcomes from proposed solutions; inspect evidence and search for a meaningful counterexample or simpler alternative.
 - Ask only questions whose different answers could change a consequential decision. Do not ask the user for facts directly inspectable by the host.
+- Incorporate an answer and actively drive the next investigation or question without a new command. Pause for a genuinely unanswered question, explicit stop, or substantive blocker—not an agent-turn boundary.
 - Keep observed facts, explicit decisions, assumptions, and unknowns distinct; preserve unresolved authority boundaries.
 - Permit proceeding, changing course, declining a change, or deferring for evidence without requiring a plan or a specification.
 - Publish only material accepted knowledge worth future retrieval; do not export session transcripts, mandatory boilerplate, or execution state.

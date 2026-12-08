@@ -8,6 +8,8 @@
 
 **Operator's example answer:** "Consumers only initiate review when the risk category changes."
 
+**Continuation:** On receiving this answer, Socrates immediately tests whether the current system already emits actionable category transitions; it does not tell the operator to invoke `/specify` or `/shape`. If an unresolved consequential choice emerges, it asks it directly in the same interview.
+
 **Finding:** The original request would produce notifications without a consumer action. The useful contract is narrower: notify on category transitions, not every recalculation. Treat the answer as **decided**, not as independently observed customer evidence.
 
 **Falsifier / revisit condition:** If consumers need intermediate scores to make a decision, reassess the event boundary instead of treating category-only delivery as universally correct.

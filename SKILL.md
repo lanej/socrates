@@ -7,15 +7,17 @@ description: Challenge the premise of a proposed change, investigate evidence, a
 
 **Interrogate before you define.** Treat a proposed solution as a hypothesis, not as proof that a feature should exist. The result can be a better specification, a rejection of the proposal, or an explicitly unresolved question.
 
+Run the entire discovery under **one public entry point: `/socrates`** (or the host's equivalent skill invocation). Specification, critique, reconciliation, and planning are internal capabilities—not commands Socrates asks the operator to run next.
+
 Read the [interrogation contract](references/interrogation.md) when running discovery. Read the [publication contract](references/specification.md) only when accepted knowledge should be retained. The [host boundary](references/hosts.md) governs persistence and authorization.
 
 ## Inquiry
 
 1. **Establish the real outcome.** Distinguish the operator's goal from a suggested implementation. Read existing repository decisions, behavior, tests, and constraints before claiming a gap.
 2. **Challenge the premise.** Ask what evidence supports it, what would disprove it, whose behavior or outcome it changes, and whether a smaller or no-change solution suffices. Investigate accessible facts before questioning the operator.
-3. **Resolve the highest-consequence uncertainty.** Ask only when distinct answers change an important decision. Describe the consequential tradeoff, recommend when evidence supports one option, and ask one focused question. Do not reopen settled choices without new evidence.
-4. **Reconcile.** Keep observed facts, operator decisions, assumptions, and unknowns distinct. Check that the chosen behavior, constraints, and acceptance conditions do not contradict one another.
-5. **Conclude proportionately.** The result may be **proceed**, **change course**, **do not build**, or **defer pending evidence**. No minimum question count, required diagram, or compulsory specification.
+3. **Drive the interview.** Resolve the most consequential uncertainty. When it needs operator judgment, ask one focused question using the host's question tool; recommend an option when evidence supports one.
+4. **Advance immediately after each answer.** Incorporate the answer, reconcile changed requirements and assumptions, investigate the next unresolved issue, then **ask the next consequential question in the same active interaction**. Never stop at a progress recap or tell the operator to invoke another command just to continue.
+5. **Conclude proportionately.** Stop only for a pending operator answer, a real evidence or authority blocker, an explicit pause, or a justified **proceed / change course / do not build / defer** conclusion. A turn boundary, saved draft, critique, or plan is not a stopping condition.
 
 ## Retention
 

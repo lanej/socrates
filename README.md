@@ -22,11 +22,11 @@ OpenSpec's [Explore skill](https://github.com/Fission-AI/OpenSpec/blob/main/skil
 
 ## The method
 
-1. **Identify the claim.** Separate the desired outcome from the proposed solution.
-2. **Seek contrary evidence.** Inspect reality, challenge assumptions, and test a cheaper or no-change alternative.
-3. **Resolve only consequential decisions.** Ask one focused question when its answer changes the course; do not interrogate for ceremony.
-4. **Stop when justified.** Accept, narrow, reject, or defer the proposal. Preserve uncertainty rather than manufacturing confidence.
-5. **Retain what matters.** Commit only accepted knowledge that a future maintainer needs, not the transcript or process bookkeeping.
+**One entry point: `/socrates`.** The agent drives an interactive interrogation, not a chain of manually invoked workflows. The sequence is: identify the actual outcome → inspect contrary evidence → ask the highest-impact question → **process the reply and ask what matters next** → conclude when justified.
+
+An answer is not an endpoint. Neither is a draft, critique, or completed model turn. Socrates should ask the next consequential question immediately, without waiting for the operator to type "continue." Only an outstanding answer, a genuine blocker, an explicit pause, or a justified conclusion should suspend the interview.
+
+Specification, independent critique, reconciliation, and planning may occur **inside** Socrates when useful; they are not separate commands needed to advance. Execution still requires its own approval. Hosts must implement continuation when a question response otherwise ends an agent turn; skill text alone cannot override a host's interaction lifecycle.
 
 Read the [Socrates skill](SKILL.md), [interrogation method](references/interrogation.md), and [minimal publication contract](references/specification.md).
 
