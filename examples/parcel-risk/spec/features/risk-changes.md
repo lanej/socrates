@@ -1,5 +1,5 @@
 # Risk change notifications
 
-Emit an event on a material parcel risk-category transition, not every score recalculation.
+Notify consumers of actionable risk-category transitions, not every risk-score recalculation.
 
-[Required behavior](../requirements/R1-risk-events.md) · [Reason for event delivery](../decisions/D1-event-delivery.md)
+[Required behavior](../requirements/R1-risk-events.md) · [Decision](../decisions/D1-event-delivery.md)

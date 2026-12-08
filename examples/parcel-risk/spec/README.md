@@ -1,5 +1,5 @@
 # Parcel risk notifications
 
-Notify consumers when a parcel's risk category changes so they can react without polling.
+Notify subscribers when risk categories change so they can act without polling.
 
-[Feature](features/risk-changes.md) · [Requirement](requirements/R1-risk-events.md) · [Decision](decisions/D1-event-delivery.md)
+[Required behavior](requirements/R1-risk-events.md) · [Reason for the event boundary](decisions/D1-event-delivery.md)

@@ -1,40 +1,38 @@
-# Published specification contract
+# Minimal publication contract
 
-The target project repository owns the accepted contract in `spec/`. Socrates owns discovery, not the published knowledge. A specification must survive deletion of `.socrates/` and changes of agent host.
+The **inquiry** is the product; a specification is one possible durable result. When an outcome materially changes a project's accepted understanding, the **target repository** owns the record. By default use a visible, committed `spec/`; if the project already has an authoritative specification system (such as OpenSpec), reconcile there rather than creating a duplicate source of truth.
 
-## What to preserve
+## What survives
 
-- **Features:** capabilities and their purposes.
-- **Requirements:** observable obligations and the conditions that would falsify them.
-- **Decisions:** consequential choices and rationale; preserve replaced choices via explicit supersession.
-- **Assumptions:** unverified premises that could change a meaningful decision, with their invalidation conditions.
-- **Constraints:** boundaries whose violation matters.
+- **Feature:** A capability and its purpose, only when something is being built or retained.
+- **Requirement:** Observable behavior that must hold and could be contradicted by evidence.
+- **Decision:** A consequential choice and the reason for it, including a decision **not** to build. Preserve a supersession when the prior reasoning would otherwise mislead.
+- **Assumption:** An unverified premise that could reverse a meaningful choice; state the invalidating evidence.
+- **Constraint:** A boundary whose violation matters.
 
-These are *concepts*, not mandatory directories, documents, or headings. A small capability can fit in one file; separate a primitive when independent reuse, navigation, or revision makes it worthwhile. Do not manufacture empty records or repeat information readily available in code. Use stable IDs for requirements or decisions when referenced elsewhere; keep existing repository IDs when present.
+These are concepts, **not mandatory files**. A small change or no-build decision may fit in one Markdown document. Use stable IDs when records are linked elsewhere; preserve existing IDs. Do not create empty records, pad templates, narrate the conversation, or reproduce implementation details readily discoverable in code.
 
-## Example layout
+## Example
 
 ```text
 spec/
-  README.md                     # Short orientation, only if useful
+  README.md                 # Optional navigation
   features/risk-changes.md
   requirements/R1-risk-events.md
   decisions/D1-event-delivery.md
 ```
 
-See the [small example](../examples/parcel-risk/spec/README.md). Add an `assumptions/` directory or a shared constraints file only when the project needs it.
+See the [illustrative interrogation](../examples/parcel-risk/interrogation.md) and its [accepted published result](../examples/parcel-risk/spec/README.md).
 
 ## Rules
 
-1. **Current truth:** Features and requirements describe the accepted contract. Distinguish proposed from implemented behavior when readers would otherwise confuse them.
-2. **History:** Consequential decisions retain the reasons for choices. Supersede rather than erase historical rationale; Git keeps the rest of the edit history.
-3. **Provenance:** Observations cite their source when consequential; explicit user decisions are not labeled as assumptions. An assumption names what could disprove it.
-4. **Reconciliation:** Read the existing spec first. Prefer editing or linking existing knowledge to making a parallel specification.
-5. **Independence:** Every necessary reference resolves in the target repository or to a durable external source. Session artifacts are never normative dependencies.
-6. **Review:** Commit accepted changes alongside implementation or in an earlier, reviewed specification change. Never bypass the target's normal approval policy.
+1. **Current contract:** Features and requirements describe accepted behavior. Distinguish planned from implemented behavior if confusion would matter.
+2. **Historical rationale:** Preserve only decisions and assumptions costly to rediscover. Supersede consequential decisions instead of rewriting history.
+3. **Grounded evidence:** Separate observed facts, explicit choices, and unverified inferences; do not promote provisional thinking into accepted policy.
+4. **Reconciliation:** Read the existing specification first. Make the minimum delta rather than cloning a parallel set of documents.
+5. **Independence:** Published knowledge must stand without Socrates, its session storage, or the original conversation.
+6. **Authority:** Commit through the target's normal review policy; accepting a direction does not by itself authorize code execution or merging.
 
-## Exclusions
+Transcript archives, worker tasks, plans, scoring matrices, and exhaustive alternatives are **not** specification requirements. The [structural checker](../scripts/check-spec.py) validates file links and stable identifiers but cannot establish semantic sufficiency or authorization.
 
-No mandated word counts, field counts, empty templates, exhaustive alternatives, specification-per-task rule, or automatic preservation of interview transcripts. Plans, tasks, and verification logs are working records unless they contain knowledge that survives the change.
-
-A structural checker can verify stable IDs and links; it cannot establish whether a requirement is meaningful or whether a decision was authorized.
+**Delete any sentence whose absence would not make a future misunderstanding or a worse decision more likely.**

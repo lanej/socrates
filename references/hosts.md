@@ -1,12 +1,12 @@
 # Host boundary
 
-Socrates defines discovery and the published `spec/` contract. Its hosts implement interaction, persistence, and execution handoff.
+**Socrates owns the interrogation method and the meaning of accepted decisions, not an execution runtime.** Hosts choose how to present questions, retain working state, request approval, and hand off work.
 
-| Host | Working state | Interface |
+| Host | Working state | Interaction |
 | --- | --- | --- |
-| Filesystem skill (Claude, Codex, etc.) | `.socrates/<session>/` in the target project | Markdown and native user questions |
-| Studio | Existing discovery/session store | Native Pi tools, approval and decision panels |
+| Filesystem skill (Claude, Codex, etc.) | `.socrates/<session>/` in the target project | Markdown and the host's native question mechanism |
+| Studio | Existing discovery/session store | Pi tools, decision panels, and its own approval/handoff controls |
 
-A Studio adapter must **not** copy session state into `.socrates/` merely to satisfy a path convention. Both hosts must produce the same readable `spec/` artifacts, with equivalent interpretation of requirements and decisions.
+A Studio adapter must **not** recreate `.socrates/` merely to satisfy the filesystem host's convention. Both hosts should apply the same interrogation standards and be able to publish equivalent durable repository knowledge.
 
-Migration starts with the common contract and an export/reconciliation path. The current [dotfiles skill](https://github.com/lanej/dotfiles/tree/main/ai/skills/socrates) and [Studio implementation](https://github.com/lanej/studio/tree/main/socrates) remain authoritative for their live sessions until integration is tested. Do not rewrite or silently migrate approved session history.
+The accepted destination is the target project's canonical spec location, not a second Socrates-owned working directory. Existing approved sessions remain valid during migration. The live [dotfiles skill](https://github.com/lanej/dotfiles/tree/main/ai/skills/socrates) and [Studio implementation](https://github.com/lanej/studio/tree/main/socrates) continue to own their session data until their integration is explicitly replaced and tested.

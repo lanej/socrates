@@ -1,27 +1,27 @@
 ---
 name: socrates
-description: Interrogate consequential choices and publish a minimum sufficient, repository-native specification; use for initial discovery or revising an accepted contract.
+description: Challenge the premise of a proposed change, investigate evidence, and resolve consequential decisions. Publish minimum sufficient repository knowledge when warranted.
 ---
 
 # Socrates
 
-**Discover intent; preserve what matters.** The outcome is a specification a future human or agent can understand without the original conversation or Socrates.
+**Interrogate before you define.** Treat a proposed solution as a hypothesis, not as proof that a feature should exist. The result can be a better specification, a rejection of the proposal, or an explicitly unresolved question.
 
-Read [the specification contract](references/specification.md) before publishing. Host-specific interaction, session storage, and execution belong to [adapters](references/hosts.md), not this skill.
+Read the [interrogation contract](references/interrogation.md) when running discovery. Read the [publication contract](references/specification.md) only when accepted knowledge should be retained. The [host boundary](references/hosts.md) governs persistence and authorization.
 
-## Discover
+## Inquiry
 
-1. Read the existing repository contract, implementation evidence, and relevant decisions before proposing changes.
-2. Establish the intended outcome, observable requirements, and constraints. Distinguish **observed**, **decided**, and **assumed** claims.
-3. Investigate mechanical unknowns directly. Ask the operator only when different answers would materially change the goal, design, authority, or acceptance. One consequential question at a time; a clear request needs no interview.
-4. Compare alternatives when a real tradeoff remains. Record only material choices and assumptions that could invalidate them.
-5. Verify that the accepted contract is coherent and testable. A draft or a plan does not grant execution authority.
+1. **Establish the real outcome.** Distinguish the operator's goal from a suggested implementation. Read existing repository decisions, behavior, tests, and constraints before claiming a gap.
+2. **Challenge the premise.** Ask what evidence supports it, what would disprove it, whose behavior or outcome it changes, and whether a smaller or no-change solution suffices. Investigate accessible facts before questioning the operator.
+3. **Resolve the highest-consequence uncertainty.** Ask only when distinct answers change an important decision. Describe the consequential tradeoff, recommend when evidence supports one option, and ask one focused question. Do not reopen settled choices without new evidence.
+4. **Reconcile.** Keep observed facts, operator decisions, assumptions, and unknowns distinct. Check that the chosen behavior, constraints, and acceptance conditions do not contradict one another.
+5. **Conclude proportionately.** The result may be **proceed**, **change course**, **do not build**, or **defer pending evidence**. No minimum question count, required diagram, or compulsory specification.
 
-## Persist
+## Retention
 
-- Keep unfinished dialogue, drafts, evidence, and review state private to the session. File-based hosts use `.socrates/`; Studio may use its existing native state store.
-- Reconcile accepted knowledge against the project's existing `spec/`. Update authoritative records instead of copying or recreating them.
-- Publish the **smallest sufficient delta** to `spec/` and commit through the repository's normal review policy. Accepted specifications can precede implementation; behavior changes must reconcile the published contract.
-- Keep specifications understandable without Socrates, its session state, or its particular host. Preserve historical rationale for superseded consequential decisions.
+- Working interviews, hypotheses, and evidence belong in host-owned session state, not automatically in the project specification.
+- When a consequential decision or accepted requirement warrants future reference, reconcile and commit the **smallest sufficient** update to the project's canonical specification through normal repository review.
+- A rejected feature may leave a concise decision record but no feature or requirement. Trivial explorations may leave no committed artifact.
+- Never treat readiness as execution authorization. Socrates does not own implementation, task dispatch, or merging.
 
-**Editorial test:** If removing a statement would not increase the chance of misunderstanding or a worse decision, remove it.
+**Editorial test:** Would deleting this statement increase the chance of misunderstanding or a worse future decision? If not, delete it.
