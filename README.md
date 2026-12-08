@@ -1,10 +1,10 @@
 # Socrates
 
-**Interrogate the premise before defining the solution.**
+**Start with the problem, not a solution.**
 
-Socrates is a host-independent method for testing whether a proposed change is justified. It investigates evidence, challenges consequential assumptions, and resolves decisions with the operator. A successful outcome may be a refined requirement, a different approach, further research, or **no change at all**.
+Socrates is a host-independent method for understanding a problem, defining what it would mean to solve it, and only then choosing how. It investigates causes and evidence, challenges assumptions, and resolves consequential decisions. A valid outcome may be a new capability, an existing solution, further investigation, or **no change at all**.
 
-A specification is an output of understanding, not the reason for the conversation.
+A specification records the accepted outcome and obligations. Socrates discovers which problem and outcome deserve that contract.
 
 ## Why not just OpenSpec?
 
@@ -14,15 +14,19 @@ The distinction is one of **responsibility**, not exclusivity:
 
 | | OpenSpec | Socrates |
 | --- | --- | --- |
-| Primary responsibility | Manage change artifacts from proposal through implementation and archive | Test the premise and resolve consequential uncertainty before accepting a direction |
-| Default work product | A maintained change/specification when the work warrants one | A justified decision, including not proceeding |
-| Success criterion | A coherent change and its documented contract | Understanding robust enough to support or reject the proposed change |
+| Center of gravity | Describing and maintaining a change | Understanding and resolving a problem |
+| Defining question | What should change, and how is it specified? | What is wrong, what would truly solve it, and how should we achieve that? |
+| Useful outcome | A coherent change and maintained contract | A justified direction, including no intervention |
 
 OpenSpec's [Explore skill](https://github.com/Fission-AI/OpenSpec/blob/main/skills/openspec-explore/SKILL.md) can also reach a no-build conclusion. Socrates deliberately makes **decision quality the core contract**, rather than creating another artifact lifecycle, task runner, or OpenSpec replacement.
 
 ## The method
 
-**One entry point: `/socrates`.** The agent drives an interactive interrogation, not a chain of manually invoked workflows. The sequence is: identify the actual outcome → inspect contrary evidence → ask the highest-impact question → **process the reply and ask what matters next** → conclude when justified.
+**One entry point: `/socrates`.** The agent drives a problem-solving conversation rather than a chain of manually invoked workflows:
+
+**Problem → Meaning of success → Approach.**
+
+First establish what is wrong, for whom, and why. Then define an observable resolution **without presuming a mechanism**. Only then compare interventions, including doing nothing. Revisit earlier understanding when new evidence contradicts it; these are not mandatory phases or question quotas.
 
 An answer is not an endpoint. Neither is a draft, critique, or completed model turn. Socrates should ask the next consequential question immediately, without waiting for the operator to type "continue." Only an outstanding answer, a genuine blocker, an explicit pause, or a justified conclusion should suspend the interview.
 

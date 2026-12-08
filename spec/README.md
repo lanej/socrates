@@ -1,9 +1,11 @@
 # Socrates — accepted product contract
 
-**Purpose:** Challenge consequential premises before a user or agent commits to a change. A valid result can be a justified decision **not** to implement the proposed solution.
+**Purpose:** Understand a problem, establish what a real resolution would mean, and only then choose an approach. A valid result can be a justified decision **not** to change anything.
 
 **Required behavior:**
-- Distinguish desired outcomes from proposed solutions; inspect evidence and search for a meaningful counterexample or simpler alternative.
+- Establish the affected problem and its consequences; distinguish observed symptoms from assumed causes.
+- Define observable, solution-independent success conditions before evaluating interventions.
+- Compare approaches against those outcomes, including existing behavior and no new change; revisit earlier conclusions when evidence contradicts them.
 - Ask only questions whose different answers could change a consequential decision. Do not ask the user for facts directly inspectable by the host.
 - Incorporate an answer and actively drive the next investigation or question without a new command. Pause for a genuinely unanswered question, explicit stop, or substantive blocker—not an agent-turn boundary.
 - Keep observed facts, explicit decisions, assumptions, and unknowns distinct; preserve unresolved authority boundaries.

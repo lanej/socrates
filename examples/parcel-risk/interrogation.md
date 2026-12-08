@@ -1,21 +1,21 @@
-# Example: challenge the event, not just its schema
+# Example: solve a risk-visibility problem
 
-*Illustrative scenario; the operator answer is an example, not an observed production fact.*
+*Illustrative conversation; operator answers are not independently observed customer evidence.*
 
-**Initial proposed solution:** "Publish a webhook every time a parcel's risk score is recalculated."
+**Problem:** Subscribers act on outdated parcel-risk classifications.
 
-**Consequential question:** "What does the subscriber actually do with a score update? Would a category transition be sufficient?"
+**What would solved mean?** A subscriber learns about a meaningful change in time to act, without noise from updates that cannot affect its decision.
 
-**Operator's example answer:** "Consumers only initiate review when the risk category changes."
+**Consequential question:** "Which risk changes actually cause a subscriber to act?"
 
-**Continuation:** On receiving this answer, Socrates immediately tests whether the current system already emits actionable category transitions; it does not tell the operator to invoke `/specify` or `/shape`. If an unresolved consequential choice emerges, it asks it directly in the same interview.
+**Operator's example answer:** "Consumers initiate review when the risk category changes, not when the underlying score is recalculated."
 
-**Finding:** The original request would produce notifications without a consumer action. The useful contract is narrower: notify on category transitions, not every recalculation. Treat the answer as **decided**, not as independently observed customer evidence.
+**Approach:** Inspect whether existing delivery already meets that outcome. If not, compare polling, per-score webhooks, and category-transition notifications against timeliness and actionability. The illustrative choice is a category-transition webhook.
 
-**Falsifier / revisit condition:** If consumers need intermediate scores to make a decision, reassess the event boundary instead of treating category-only delivery as universally correct.
+**Continuation:** Incorporate the answer and investigate the next consequential gap in the same interview, without asking the operator to invoke another command.
 
-**Durable result:** One [short specification](spec/README.md) contains the capability, testable requirement, and consequential decision. The interview is **not** part of it.
+**Durable result:** The [short specification](spec/README.md) records the problem, what success means, the chosen behavior, and its consequential rationale—not this interview.
 
-**Other legitimate outcome:** If investigation showed the product already provides the needed change notifications, recommend **no new implementation**. Retain a decision note only if that conclusion is consequential enough to prevent repeated work.
+**Revisit when:** Evidence shows consumers need intermediate score changes, category transitions arrive too late, or existing delivery already meets the outcome.
 
-OpenSpec Explore can also challenge the premise. Socrates' distinguishing obligation is to **evaluate the premise before treating artifact creation as success**.
+A valid alternative conclusion is **no new implementation**. Socrates succeeds when it clarifies the problem and response, even if no feature is created.

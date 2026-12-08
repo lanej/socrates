@@ -1,6 +1,8 @@
 # Risk change notifications
 
-Notify subscribers when a parcel's risk category changes, not on each score recalculation.
+**Problem:** Subscribers act on stale parcel-risk classifications.
+
+**Solved when:** Subscribers can respond to meaningful risk-category changes without polling or receiving irrelevant score updates.
 
 ## R1 - Publish category transitions
 
@@ -10,4 +12,4 @@ Publish a webhook with parcel ID, previous category, new category, and observati
 
 ## D1 - Category transitions rather than every score update
 
-**Accepted (illustrative).** Consumers act on category changes, so per-score events add noise; polling adds delay and unnecessary requests. Revisit if consumers demonstrate a need for intermediate score updates.
+**Accepted (illustrative).** Subscribers act on category changes, not every recalculated score. Category-transition notifications avoid unnecessary events; revisit if consumer behavior or required timeliness contradicts this.

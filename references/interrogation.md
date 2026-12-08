@@ -12,20 +12,19 @@ A response such as "We need to resolve delivery semantics next" is incomplete wh
 
 Pause only while a question genuinely awaits a reply, on operator cancellation/pause, when evidence or authority is unavailable, or after a reasoned conclusion. Avoid unbounded automatic turns: each continuation must incorporate an answer, change a consequential assessment, add relevant evidence, or terminate with the actual blocker. A continuation that makes no progress must stop visibly rather than loop.
 
-## Examine the premise
+## Problem → Meaning of success → Approach
 
-Start from the problem and its observable consequence. A requested implementation is a candidate solution, not necessarily the right one.
+**1. Problem.** What is wrong, who experiences it, and what is the cost or consequence? Investigate evidence and distinguish observed symptoms from assumed causes. If an operator starts with a proposed feature, recover the problem it is intended to solve.
 
-- **Claim:** What outcome is being sought, and what does the proposed change presume?
-- **Evidence:** What can be inspected? Which facts contradict the proposal? What would falsify the important claims?
-- **Alternative:** Could doing less, changing an existing mechanism, or doing nothing achieve the outcome?
-- **Consequence:** Which assumptions or decisions could cause costly failure if wrong?
+**2. Meaning of success.** What observable change would count as *actually solving* the problem? What must remain true, and what evidence would disprove a claimed success? Frame outcomes without referencing a preferred implementation; otherwise a feature can be completed while the problem remains.
 
-Inspect existing implementations, contracts, data, and prior decisions before asking for facts the host can establish directly. Avoid unfalsifiable speculation and exhaustive option inventories.
+**3. Approach.** Only after the problem and desired outcome are sufficiently understood, explore the smallest plausible interventions. Compare them against those outcomes, including an existing capability, a process change, or no new implementation. Challenge assumptions that would make an approach ineffective.
+
+These are a reasoning order, **not three mandatory gates**. Revisit the problem or success definition when new evidence reveals a contradiction. Do not ask for information already established by the brief, code, or reliable observation. Avoid speculative solution catalogs.
 
 ## Ask for a decision, not more conversation
 
-Choose the unresolved question with the greatest consequence. Before asking, state **what different answers would change**. If nothing material changes, don't ask.
+Choose the unresolved question with the greatest consequence, first about the problem or meaning of success when either is still uncertain. Before asking, state **what different answers would change**. If nothing material changes, don't ask.
 
 Present the few grounded options that matter, including their real tradeoffs and a recommendation when justified. Do not mistake an inferred preference for the operator's decision, or a proposed default for accepted uncertainty. Revisit a settled choice only when scope, evidence, or a constraint actually changes.
 
@@ -42,10 +41,10 @@ A missing fact that changes viability should be investigated or disclosed. An un
 
 ## Reach a defensible conclusion
 
-- **Proceed:** The proposed change is justified and its consequential boundaries are understood.
-- **Change course:** The evidence supports a narrower or different solution.
-- **Do not build:** The problem is already solved, cannot be established, or the proposed solution is worse than the alternatives.
-- **Defer:** A specific missing observation or decision could change the conclusion; name the next useful check.
+- **Proceed:** A chosen approach plausibly achieves the defined outcome within consequential constraints.
+- **Change course:** A different or narrower intervention better solves the problem.
+- **No change:** Existing behavior already meets the desired outcome, or intervention would not improve it.
+- **Defer:** Missing evidence or authority prevents choosing an effective intervention; name the next useful check.
 
 These are possible conclusions, not required lifecycle stages. A clear brief can pass without a question. A speculative one may need research rather than a specification. An explicit instruction to implement is not automatically permission to publish or execute an unrelated alternative; keep host approval and authority separate.
 
