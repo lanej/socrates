@@ -27,12 +27,12 @@ These are a reasoning order, **not three mandatory gates**. Revisit the problem 
 Socrates should be able to return with a finding, not just a question. For each material unknown:
 
 1. **Frame the hypothesis:** What failure or cause is being investigated? What would distinguish competing explanations?
-2. **Use available evidence:** Inspect code paths, tests, logs, data, linked documents, incident history, and relevant external prior art where tools and authorization permit. Never imply access to unavailable telemetry or private data.
+2. **Use or create evidence:** Inspect code paths, tests, logs, data, linked documents, incident history, and relevant external prior art where tools and authorization permit. When static inspection cannot settle a material claim, **write and execute disposable scripts or isolated experiments** following [research rules](research.md). Never imply access to unavailable telemetry or private data.
 3. **Try to falsify it:** Look for a disconfirming case, an existing solution, a lower-cost explanation, or a counterexample to the stated success criterion.
 4. **Reconcile:** Label facts **observed**, operator choices **decided**, and unverified causal claims **assumed**. Preserve a useful source, date, and scope for claims whose falsity could change the answer.
 5. **Stop proportionately:** Research until the next consequential decision is grounded or a specific evidence gap remains. Do not research indefinitely, accumulate citations for volume, or ask the operator for facts the agent can retrieve.
 
-When a research result overturns the initial diagnosis, revisit the problem or outcome before discussing implementation. Store investigatory notes in host-owned working state; publish only lasting accepted knowledge.
+When a research result overturns the initial diagnosis, revisit the problem or outcome before discussing implementation. Scratch scripts and raw output are normally discarded; retain only enough of the findings, evidence provenance, and limitations to prevent future mistakes. No experiment becomes application code or a committed artifact by default.
 
 ## Ask for a decision, not more conversation
 

@@ -4,7 +4,7 @@
 
 **Problem:** Subscribers act on outdated parcel-risk classifications.
 
-**Research question:** Do subscribers actually receive stale risk classifications, and where does freshness fail? Inspect existing event delivery, available consumer-action evidence, and latency or missed-event records before assuming a new webhook is necessary. None of those findings are established by this illustrative example.
+**Research question:** Do subscribers actually receive stale risk classifications, and where does freshness fail? Inspect existing event delivery, available consumer-action evidence, and latency or missed-event records before assuming a new webhook is necessary. A disposable Bun script could replay sanitized sample transitions to compare actionable category changes with score recalculations. The script and its generated fixtures stay in scratch and are **not committed**; the finding (including sample limits) informs the decision. None of these findings are established by this illustrative example.
 
 **What would solved mean?** A subscriber learns about a meaningful change in time to act, without noise from updates that cannot affect its decision.
 

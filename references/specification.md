@@ -32,6 +32,6 @@ See the [illustrative interrogation](../examples/parcel-risk/interrogation.md) a
 5. **Independence:** Published knowledge must stand without Socrates, its session storage, or the original conversation.
 6. **Authority:** Commit through the target's normal review policy; accepting a direction does not by itself authorize code execution or merging.
 
-Transcript archives, worker tasks, plans, scoring matrices, and exhaustive alternatives are **not** specification requirements. The [structural checker](../scripts/check-spec.ts) validates file links and stable identifiers but cannot establish semantic sufficiency or authorization.
+Disposable research scripts, temporary fixtures, raw experiment output, transcript archives, worker tasks, plans, scoring matrices, and exhaustive alternatives are **not** specification requirements. Preserve the *finding and necessary provenance*, not the experiment's files; promote an experiment to a maintained test only through an explicit reviewed change. The [structural checker](../scripts/check-spec.ts) validates file links and stable identifiers but cannot establish semantic sufficiency or authorization.
 
 **Delete any sentence whose absence would not make a future misunderstanding or a worse decision more likely.**

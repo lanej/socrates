@@ -4,7 +4,7 @@
 
 Socrates is a host-independent method for understanding a problem, defining what it would mean to solve it, and only then choosing how. It investigates causes and evidence, challenges assumptions, and resolves consequential decisions. A valid outcome may be a new capability, an existing solution, further investigation, or **no change at all**.
 
-A specification records the accepted outcome and obligations. Socrates discovers which problem and outcome deserve that contract.
+A specification records the accepted outcome and obligations. Socrates discovers which problem and outcome deserve that contract—and may **write disposable code to investigate them**.
 
 ## Why not just OpenSpec?
 
@@ -18,7 +18,7 @@ The distinction is one of **responsibility**, not exclusivity:
 | Defining question | What should change, and how is it specified? | What is wrong, what would truly solve it, and how should we achieve that? |
 | Useful outcome | A coherent change and maintained contract | A justified direction, including no intervention |
 
-OpenSpec's [Explore skill](https://github.com/Fission-AI/OpenSpec/blob/main/skills/openspec-explore/SKILL.md) can also reach a no-build conclusion. Socrates deliberately makes **decision quality the core contract**, rather than creating another artifact lifecycle, task runner, or OpenSpec replacement.
+OpenSpec's [Explore skill](https://github.com/Fission-AI/OpenSpec/blob/main/skills/openspec-explore/SKILL.md) can also reach a no-build conclusion, but explicitly limits exploration to **read-only tools** and disallows code implementation. Socrates permits *isolated, disposable research writes* to test hypotheses; these are not product changes or commits. Socrates makes **decision quality the core contract**, rather than creating another artifact lifecycle, task runner, or OpenSpec replacement.
 
 ## The method
 
@@ -32,7 +32,7 @@ An answer is not an endpoint. Neither is a draft, critique, or completed model t
 
 Specification, independent critique, reconciliation, and planning may occur **inside** Socrates when useful; they are not separate commands needed to advance. Execution still requires its own approval. Hosts must implement continuation when a question response otherwise ends an agent turn; skill text alone cannot override a host's interaction lifecycle.
 
-Read the [Socrates skill](SKILL.md), [interrogation method](references/interrogation.md), and [minimal publication contract](references/specification.md).
+Read the [Socrates skill](SKILL.md), [interrogation method](references/interrogation.md), [disposable research contract](references/research.md), and [minimal publication contract](references/specification.md).
 
 ## Persistence and ownership
 
