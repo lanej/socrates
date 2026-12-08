@@ -16,6 +16,16 @@ class SpecValidation(unittest.TestCase):
         path = Path(__file__).resolve().parents[1] / "examples/parcel-risk/spec"
         self.assertEqual(module.check_spec(path), [])
 
+    def test_socrates_own_spec(self):
+        path = Path(__file__).resolve().parents[1] / "spec"
+        self.assertEqual(module.check_spec(path), [])
+
+    def test_one_file_is_sufficient(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "README.md").write_text("# No change required\nThe current behavior satisfies the request.\n")
+            self.assertEqual(module.check_spec(root), [])
+
     def test_broken_link(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
