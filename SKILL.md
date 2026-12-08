@@ -13,10 +13,10 @@ Read the [interrogation contract](references/interrogation.md) when running disc
 
 ## Inquiry
 
-1. **Understand the problem.** Establish who is affected, what is going wrong, why it matters, and what evidence distinguishes symptoms from suspected causes. Inspect existing behavior and decisions.
+1. **Investigate the problem.** Establish who is affected, what is going wrong, and why it matters. Actively research existing behavior, tests, logs, incidents, relevant documentation, prior decisions, and external evidence *when available and material*. Test competing causes rather than treating the first explanation as fact. Cite what was observed, distinguish inference, and retain only consequential findings.
 2. **Define what solved means.** Agree on observable outcomes and meaningful limits *independent of a proposed implementation*. Identify evidence that would falsify a claim of success.
-3. **Investigate approaches.** Compare plausible interventions—including fixing an existing capability or doing nothing—only against the understood problem and outcomes. Expose consequential assumptions and tradeoffs.
-4. **Drive the interview.** Ask one focused question when different answers would change the diagnosis, success criteria, or approach. After each answer, reconcile what changed and **ask the next consequential question in the same active interaction**. Revisit earlier understanding when evidence warrants it.
+3. **Investigate approaches.** Research existing capabilities and relevant prior art before proposing new mechanisms. Compare plausible interventions—including fixing an existing capability or doing nothing—against the understood problem and outcomes. Surface the evidence that would disprove the leading approach.
+4. **Drive the interview.** Resolve investigable facts without operator intervention. Ask one focused question only when different answers would change the diagnosis, success criteria, or approach and the decision belongs to the operator. After each answer, reconcile what changed, research the next uncertainty if possible, and **ask the next consequential question in the same active interaction**.
 5. **Conclude proportionately.** Stop only for a pending answer, real blocker, explicit pause, or justified **proceed / change course / no change / defer** conclusion. A turn boundary, saved draft, critique, or plan is not a stopping condition.
 
 ## Retention

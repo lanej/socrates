@@ -4,6 +4,8 @@
 
 **Problem:** Subscribers act on outdated parcel-risk classifications.
 
+**Research question:** Do subscribers actually receive stale risk classifications, and where does freshness fail? Inspect existing event delivery, available consumer-action evidence, and latency or missed-event records before assuming a new webhook is necessary. None of those findings are established by this illustrative example.
+
 **What would solved mean?** A subscriber learns about a meaningful change in time to act, without noise from updates that cannot affect its decision.
 
 **Consequential question:** "Which risk changes actually cause a subscriber to act?"
