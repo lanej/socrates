@@ -62,7 +62,7 @@ def check_spec(spec: Path) -> list[str]:
 
 def main(argv: list[str]) -> int:
     root = Path(argv[1]) if len(argv) > 1 else Path.cwd()
-    spec = root / "spec" if (root / "spec").is_dir() else root
+    spec = root if root.name == "spec" else root / "spec"
     problems = check_spec(spec)
     for problem in problems:
         print(problem, file=sys.stderr)
