@@ -29,6 +29,12 @@ class SpecValidation(unittest.TestCase):
             (root / "two.md").write_text("# R1 - Second\n")
             self.assertIn("duplicate R1", " ".join(module.check_spec(root)))
 
+    def test_repository_without_spec_is_not_valid(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "README.md").write_text("# Readme\n")
+            self.assertIn("not found", " ".join(module.check_spec(root / "spec")))
+
     def test_fenced_examples_are_not_references(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
