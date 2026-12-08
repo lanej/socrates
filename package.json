@@ -1,0 +1,13 @@
+{
+  "name": "@lanej/socrates",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "bun": ">=1.4.5"
+  },
+  "scripts": {
+    "test": "bun test",
+    "check:spec": "bun scripts/check-spec.ts . && bun scripts/check-spec.ts examples/parcel-risk",
+    "check": "bun run test && bun run check:spec"
+  }
+}
