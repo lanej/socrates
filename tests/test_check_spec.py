@@ -39,6 +39,13 @@ class SpecValidation(unittest.TestCase):
             (root / "two.md").write_text("# R1 - Second\n")
             self.assertIn("duplicate R1", " ".join(module.check_spec(root)))
 
+    def test_nested_record_headings_have_stable_ids(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "one.md").write_text("# First\n## D1 - One\n")
+            (root / "two.md").write_text("# Second\n### D1 - Two\n")
+            self.assertIn("duplicate D1", " ".join(module.check_spec(root)))
+
     def test_repository_without_spec_is_not_valid(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

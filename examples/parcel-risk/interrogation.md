@@ -12,7 +12,7 @@
 
 **Falsifier / revisit condition:** If consumers need intermediate scores to make a decision, reassess the event boundary instead of treating category-only delivery as universally correct.
 
-**Durable result:** [Feature](spec/features/risk-changes.md), [requirement](spec/requirements/R1-risk-events.md), and [decision](spec/decisions/D1-event-delivery.md). The interview is **not** part of the published specification.
+**Durable result:** One [short specification](spec/README.md) contains the capability, testable requirement, and consequential decision. The interview is **not** part of it.
 
 **Other legitimate outcome:** If investigation showed the product already provides the needed change notifications, recommend **no new implementation**. Retain a decision note only if that conclusion is consequential enough to prevent repeated work.
 

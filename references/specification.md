@@ -14,15 +14,14 @@ These are concepts, **not mandatory files**. A small change or no-build decision
 
 ## Example
 
+A small capability should usually need only one document:
+
 ```text
 spec/
-  README.md                 # Optional navigation
-  features/risk-changes.md
-  requirements/R1-risk-events.md
-  decisions/D1-event-delivery.md
+  README.md    # Capability, requirement, and material decision in one place
 ```
 
-See the [illustrative interrogation](../examples/parcel-risk/interrogation.md) and its [accepted published result](../examples/parcel-risk/spec/README.md).
+See the [illustrative interrogation](../examples/parcel-risk/interrogation.md) and its [single-file published result](../examples/parcel-risk/spec/README.md). Split records into separate files only when independently useful to readers or maintainers.
 
 ## Rules
 

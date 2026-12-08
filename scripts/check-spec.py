@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
-RECORD = re.compile(r"^#\s+([RDA]\d+)\s+[-—]\s+\S+", re.MULTILINE)
+RECORD = re.compile(r"^#{1,6}\s+([RDA]\d+)\s+[-—]\s+\S+", re.MULTILINE)
 
 
 def non_code_lines(content: str) -> str:
