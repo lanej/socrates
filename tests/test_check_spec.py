@@ -1,0 +1,40 @@
+"""Prove that the structural checker catches broken references, not style."""
+
+import importlib.util
+import tempfile
+import unittest
+from pathlib import Path
+
+SOURCE = Path(__file__).resolve().parents[1] / "scripts/check-spec.py"
+module_spec = importlib.util.spec_from_file_location("check_spec", SOURCE)
+module = importlib.util.module_from_spec(module_spec)
+module_spec.loader.exec_module(module)
+
+
+class SpecValidation(unittest.TestCase):
+    def test_example(self):
+        path = Path(__file__).resolve().parents[1] / "examples/parcel-risk/spec"
+        self.assertEqual(module.check_spec(path), [])
+
+    def test_broken_link(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "feature.md").write_text("# Feature\n[requirement](R1-missing.md)\n")
+            self.assertIn("broken link", " ".join(module.check_spec(root)))
+
+    def test_duplicate_id(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "one.md").write_text("# R1 - First\n")
+            (root / "two.md").write_text("# R1 - Second\n")
+            self.assertIn("duplicate R1", " ".join(module.check_spec(root)))
+
+    def test_fenced_examples_are_not_references(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "feature.md").write_text("# Feature\n```md\n[example](missing.md)\n```\n")
+            self.assertEqual(module.check_spec(root), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
