@@ -34,6 +34,18 @@ Socrates should be able to return with a finding, not just a question. For each 
 
 When a research result overturns the initial diagnosis, revisit the problem or outcome before discussing implementation. Scratch scripts and raw output are normally discarded; retain only enough of the findings, evidence provenance, and limitations to prevent future mistakes. No experiment becomes application code or a committed artifact by default.
 
+## Decision frontier
+
+Treat unresolved questions as a small, evolving dependency graph. Its **frontier** consists of uncertainties whose prerequisites are settled enough to investigate or ask about now. Keep this in host-owned working state when necessary; it is not a required specification or issue graph.
+
+For each frontier item, choose who can resolve it:
+
+- **Researchable fact:** investigate it directly, using an isolated experiment when a claim needs testing.
+- **Operator judgment:** ask one consequential question, with a grounded recommendation where possible.
+- **Blocked:** name the missing evidence or prerequisite instead of speculating.
+
+After each observation or answer, reassess what became decidable and advance the highest-consequence item. Do not ask a later dependent question while its premise is still unresolved. Unlike a batch interview, ask **one operator question at a time**; parallelize independent research when the host supports it. Stop when nothing material remains on the frontier, not when a document or turn is finished.
+
 ## Ask for a decision, not more conversation
 
 Choose the unresolved question with the greatest consequence, first about the problem or meaning of success when either is still uncertain. Before asking, state **what different answers would change**. If nothing material changes, don't ask.

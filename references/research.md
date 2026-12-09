@@ -4,6 +4,8 @@ Research is an **executable, writable part of interrogation**. It is not impleme
 
 When a material hypothesis needs evidence, Socrates may write and run throwaway scripts, minimal reproductions, parsers, generators, synthetic fixtures, benchmarks, simulated integrations, or alternative prototypes. It can revisit research after later answers change the problem or success criteria.
 
+**Build the smallest useful feedback loop.** For experimentally testable claims, name a specific observation that would disprove the hypothesis and choose a fast, deterministic command or fixture that could actually produce it. Run the probe and record the result, not merely that a script exists. For suspected bugs, prefer a reproduction that goes red on the exact failure; avoid broad green test suites as substitutes for evidence. If no credible experiment is possible, label the uncertainty instead of manufacturing a pass.
+
 ## Work in scratch
 
 - **Filesystem hosts:** use `.socrates/<session>/research/` only if it is ignored by Git; otherwise use a private temporary workspace outside the checkout.
