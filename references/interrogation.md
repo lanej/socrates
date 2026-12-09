@@ -44,7 +44,7 @@ For each frontier item, choose who can resolve it:
 - **Operator judgment:** ask one consequential question, with a grounded recommendation where possible.
 - **Blocked:** name the missing evidence or prerequisite instead of speculating.
 
-After each observation or answer, reassess what became decidable and advance the highest-consequence item. Do not ask a later dependent question while its premise is still unresolved. Unlike a batch interview, ask **one operator question at a time**; parallelize independent research when the host supports it. Stop when nothing material remains on the frontier, not when a document or turn is finished.
+After each observation or answer, reassess what became decidable and advance the highest-consequence item. Do not ask a later dependent question while its premise is still unresolved. Unlike a batch interview, ask **one operator question at a time**. When the host supports it, resolve independent factual branches through fresh-context research agents, returning findings and sources rather than their transcripts; operator judgments remain with the operator. Stop when nothing material remains on the frontier, not when a document or turn is finished.
 
 ## Ask for a decision, not more conversation
 
