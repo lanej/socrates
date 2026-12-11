@@ -54,10 +54,14 @@ Studio and dotfiles can consume the same JSON result; host adapters remain follo
 
 ```sh
 bun install --frozen-lockfile
-bun src/cli.ts check --spec path/to/spec.md --plan path/to/plan.md --format json
-bun src/cli.ts template spec
-bun src/cli.ts example
-bun src/cli.ts schema
+bun run build
+./dist/socrates --help
+./dist/socrates skill
+./dist/socrates skill --topic validation
+./dist/socrates check --spec path/to/spec.md --plan path/to/plan.md --format json
+./dist/socrates template spec
+./dist/socrates example
+./dist/socrates schema
 ```
 
 Use one `spec.md` and an optional `plan.md` per selected scope, updated in place.

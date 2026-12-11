@@ -78,3 +78,19 @@ test('public CLI returns parsed data and distinct document and I/O exit codes', 
     expect(run('template','spec').stdout.toString()).toContain('TODO');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('agent discovery works from outside a project and rejects unknown topics on stderr', () => {
+  const cli = join(import.meta.dir, '../src/cli.ts');
+  const run = (...args: string[]) => Bun.spawnSync([process.execPath, cli, ...args], { cwd: tmpdir() });
+  const guide = run('skill');
+  expect(guide.exitCode).toBe(0);
+  expect(guide.stdout.toString()).toContain('socrates skill --topic validation');
+  const topic = run('skill', '--topic', 'validation');
+  expect(topic.exitCode).toBe(0);
+  expect(topic.stdout.toString()).toContain('socrates check --spec');
+  const unknown = run('skill', '--topic', '../README.md');
+  expect(unknown.exitCode).toBe(2);
+  expect(unknown.stdout.toString()).toBe('');
+  expect(unknown.stderr.toString()).toContain('Allowed choices');
+  expect(run('skill', '--help').stdout.toString()).toContain('--topic');
+});

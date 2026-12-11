@@ -9,9 +9,11 @@
     "test": "bun test",
     "check:spec": "bun scripts/check-spec.ts . && bun scripts/check-spec.ts examples/parcel-risk",
     "check": "bun run typecheck && bun run test && bun run check:spec",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build": "bun build --compile src/cli.ts --outfile dist/socrates"
   },
   "dependencies": {
+    "commander": "^15.1.0",
     "mdast-util-from-markdown": "^2.1.0",
     "mdast-util-frontmatter": "^2.0.1",
     "micromark-extension-frontmatter": "^2.0.0",
