@@ -70,3 +70,24 @@ test("ignores external links", () => {
     expect(checkSpec(dir)).toEqual([]);
   });
 });
+
+for (const marker of ["`", "~"]) {
+  test(`keeps shorter and non-closing ${marker} fences inside examples`, () => {
+    const content = [marker.repeat(4) + "md", marker.repeat(3),
+      "[example](missing.md)", marker.repeat(4) + "text",
+      "## R1 - Example", marker.repeat(5), "## R1 - Actual",
+      "[real](absent.md)"].join("\n");
+    withFixture({ "README.md": content }, (dir) => {
+      expect(checkSpec(dir)).toEqual([join(dir, "README.md") + ": broken link absent.md"]);
+    });
+  });
+}
+
+test("reports malformed URL escapes and continues checking links", () => {
+  withFixture({ "README.md": "[bad](bad%ZZ.md)\n[missing](absent.md)" }, (dir) => {
+    expect(checkSpec(dir)).toEqual([
+      join(dir, "README.md") + ": invalid link encoding bad%ZZ.md",
+      join(dir, "README.md") + ": broken link absent.md",
+    ]);
+  });
+});

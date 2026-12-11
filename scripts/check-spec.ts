@@ -6,20 +6,27 @@ import { basename, dirname, join, resolve } from "node:path";
 
 const LINK = /(?<!!)\[[^\]]+\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
 const RECORD = /^#{1,6}\s+([RDA]\d+)\s+[-—]\s+\S+/gm;
-const FENCE = /^\s*(\x60{3,}|~{3,})/;
+const FENCE = /^ {0,3}(\x60{3,}|~{3,})(.*)$/;
 
 function withoutFences(content: string): string {
   let active: string | undefined;
   return content
     .split(/\r?\n/)
     .map((line) => {
-      const marker = FENCE.exec(line)?.[1];
-      if (marker) {
-        if (active === undefined) active = marker[0];
-        else if (active === marker[0]) active = undefined;
+      const fence = FENCE.exec(line);
+      const marker = fence?.[1];
+      const suffix = fence?.[2] ?? "";
+      if (active !== undefined) {
+        if (marker && marker[0] === active[0] && marker.length >= active.length && /^\s*$/.test(suffix)) {
+          active = undefined;
+        }
         return "";
       }
-      return active === undefined ? line : "";
+      if (marker && !(marker[0] === "`" && suffix.includes("`"))) {
+        active = marker;
+        return "";
+      }
+      return line;
     })
     .join("\n");
 }
@@ -56,7 +63,13 @@ export function checkSpec(path: string): string[] {
     for (const match of content.matchAll(LINK)) {
       const destination = match[1]!;
       if (/^(https?:\/\/|mailto:|#)/.test(destination)) continue;
-      const targetPath = decodeURIComponent(destination.split("#")[0]!);
+      let targetPath: string;
+      try {
+        targetPath = decodeURIComponent(destination.split("#")[0]!);
+      } catch {
+        problems.push(file + ": invalid link encoding " + destination);
+        continue;
+      }
       if (!targetPath) continue;
       if (!existsSync(resolve(dirname(file), targetPath))) {
         problems.push(file + ": broken link " + destination);
