@@ -3,6 +3,9 @@
 **Purpose:** Understand a problem, establish what a real resolution would mean, and only then choose an approach. A valid result can be a justified decision **not** to change anything.
 
 **Required behavior:**
+- Published requirements MUST express a scoped, falsifiable obligation (positive, negative, or bounded) with observable acceptance. A vague goal, unverified hypothesis, or unfalsifiable promise cannot be silently promoted to an accepted requirement.
+- Published decisions MUST state a consequential choice with its rationale; they MUST NOT replace rationale with conversation history ("the user selected..."), restate the requirement, or promote an observation into a design choice.
+- Requirements and decisions MUST remain peer records, whatever their physical file layout; neither category is subordinate to the other.
 - Research the affected problem and competing causes with available evidence; preserve provenance for consequential observations and distinguish them from assumptions.
 - Define observable, solution-independent success conditions before evaluating interventions.
 - Compare approaches against those outcomes, including existing behavior and no new change; revisit earlier conclusions when evidence contradicts them.

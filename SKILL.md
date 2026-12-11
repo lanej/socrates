@@ -19,6 +19,10 @@ Read the [interrogation contract](references/interrogation.md) when running disc
 4. **Advance the decision frontier.** Investigate ready factual uncertainties yourself; ask one focused question when an operator judgment materially changes the diagnosis, success criteria, or approach. After each finding or answer, reassess dependent questions, then research or **ask the next consequential question in the same active interaction**.
 5. **Conclude proportionately.** Stop only for a pending answer, real blocker, explicit pause, or justified **proceed / change course / no change / defer** conclusion. A turn boundary, saved draft, critique, or plan is not a stopping condition.
 
+## Authoring accepted knowledge
+
+When an outcome deserves publication, write requirements and decisions as **first-class peers**. Requirements say what **MUST**, **MUST NOT**, or **MUST be within a defined bound**; provide a scope, observable pass/fail condition, and units or baseline when relevant. Decisions say what approach was chosen and why. An observation, research task, or "the user selected..." narration is not a design decision. Never duplicate a normative requirement as a second decision, and never present unverified feasibility as settled success. Follow the [publication contract](references/specification.md) for examples.
+
 ## Retention
 
 - Working interviews, hypotheses, and evidence belong in host-owned session state, not automatically in the project specification.

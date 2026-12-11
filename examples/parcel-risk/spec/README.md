@@ -4,12 +4,20 @@
 
 **Solved when:** Subscribers can respond to meaningful risk-category changes without polling or receiving irrelevant score updates.
 
-## R1 - Publish category transitions
+## R1 - Report risk-category transitions
 
-Publish a webhook with parcel ID, previous category, new category, and observation time when the category changes.
+For a subscribed parcel, the notifier **MUST** publish a category-transition event containing the parcel ID, previous category, new category, and observation time whenever the actionable risk category changes.
 
-**Verification:** An unchanged category emits no event. A category transition emits one event with both categories.
+**Acceptance:** A fixture that changes the parcel's category emits a notification with matching before/after categories. A missed transition, wrong category, or missing ID fails R1.
 
-## D1 - Category transitions rather than every score update
+## R2 - Suppress score-only noise
 
-**Accepted (illustrative).** Subscribers act on category changes, not every recalculated score. Category-transition notifications avoid unnecessary events; revisit if consumer behavior or required timeliness contradicts this.
+The notifier **MUST NOT** publish a category-transition notification when only the underlying risk score changes and the actionable category stays the same.
+
+**Acceptance:** A fixture that recalculates a score without changing its category emits no transition event. Any such event fails R2.
+
+## D1 - Use category-transition webhooks
+
+**Decision:** Publish category-transition webhooks instead of events for every score recalculation.
+
+**Rationale:** The illustrative consumer action depends on risk-category transitions. A score-only event would create non-actionable notifications. This choice depends on confirming real consumers' behavior; revisit it if consumer actions, existing delivery, or required latency differ from the example's assumptions.

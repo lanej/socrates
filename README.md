@@ -4,7 +4,7 @@
 
 Socrates is a host-independent method for understanding a problem, defining what it would mean to solve it, and only then choosing how. It investigates causes and evidence, challenges assumptions, and resolves consequential decisions. A valid outcome may be a new capability, an existing solution, further investigation, or **no change at all**.
 
-A specification records the accepted outcome and obligations. Socrates discovers which problem and outcome deserve that contract—and may **write disposable code to investigate them**.
+A specification records accepted, falsifiable **requirements** (what must or must not hold) and consequential **decisions** (what was chosen and why) as peers. Socrates discovers which problem deserves those records—and may **write disposable code to investigate it**.
 
 ## Why not just OpenSpec?
 
