@@ -1,4 +1,4 @@
-# Shared document contract — proposal for review
+# Shared document contract
 
 Socrates supplies a Bun program and one schema, consumed by Studio and dotfiles.
 The schema describes document metadata, Markdown structure, record fields and
@@ -6,8 +6,10 @@ cross-document references. The program parses documents, checks that contract,
 and generates templates or worked examples from it. Hosts do not maintain their
 own copies of the validator or templates.
 
-This proposal is not yet an implemented CLI or an accepted replacement for the
-publication contract. Review the schema and examples before implementing it.
+The shared CLI is implemented in `src/cli.ts`; `src/contract.ts` defines the
+authoritative schema and `src/documents.ts` builds contract data from a Markdown
+AST. The examples below illustrate the accepted metadata/Markdown split.
+Studio and dotfiles adapters are follow-up integrations.
 
 ## Files and ownership
 
@@ -20,7 +22,7 @@ Git tracking follows the target project's policy; this proposal removes explicit
 document versioning without deciding that all documents must be untracked.
 Working sessions stay in host storage. Documents do not authorize implementation.
 
-## Proposed program boundary
+## Program boundary
 
 | Command | Behavior |
 | --- | --- |
@@ -39,11 +41,11 @@ documents; dotfiles calls it on explicit filesystem paths. Both consume the same
 result. Neither may interpret a structural pass as semantic approval or execution
 authority. No runtime, background service or host-specific state machine is added.
 
-## Proposed schema
+## Schema overview
 
-The following is a declarative schema sketch, not JSON Schema pretending to
-validate Markdown. Implementation should compile front-matter validation from
-these definitions and apply body rules to a Markdown AST with source positions.
+The following summarizes the contract. `socrates schema` exports JSON Schema for
+metadata and the parsed document model, together with section and field definitions.
+The Markdown parser builds that model before schema and relationship validation.
 Use a real YAML parser; reject duplicate keys, custom tags and unknown fields.
 Parse Markdown headings, paragraphs, lists and links as nodes, never by scanning
 raw document lines. Fenced examples cannot satisfy document requirements.
@@ -232,12 +234,13 @@ actually falsify Statement, whether decisions have substantive rationale, and
 whether Action/Verify really implement the referenced requirements. Diagnostics
 must never claim to establish those properties by keyword matching.
 
-## Implementation after schema review
+## Host adoption
 
-Implement parsing, schema validation, cross-document checks, diagnostics and
-schema-derived template/example generation as a small Bun package. Test invalid
-fixtures through the public CLI, including exit codes and source locations. Keep
-fixtures in tests; do not generate artifacts into user projects during validation.
-Then adapt Studio and dotfiles to call it, removing duplicated contract enforcement
-only after each adapter passes the same conformance examples. Host integration
-can follow separately without delaying review of this shared boundary.
+Run `bun install --frozen-lockfile` and `bun src/cli.ts check --spec PATH --plan PATH
+--format json` from this checkout (omit --plan when absent). JSON includes parsed
+`documents`, `diagnostics`, and `valid`. Templates and examples write only to stdout.
+
+Adapt Studio and dotfiles to call this entry point, removing duplicated contract
+enforcement only after each adapter passes the same conformance examples. The old
+`scripts/check-spec.ts` remains a legacy link/ID checker for existing documents; it
+does not validate this contract. No approved host sessions are migrated implicitly.

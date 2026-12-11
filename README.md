@@ -45,3 +45,23 @@ See the [illustrative interrogation](examples/parcel-risk/interrogation.md) and 
 ## Adoption status
 
 This is the initial common contract, **not yet a replacement** for the live [dotfiles skill](https://github.com/lanej/dotfiles/tree/main/ai/skills/socrates) or [Studio integration](https://github.com/lanej/studio/tree/main/socrates). Host migration and publication integration are separate work; existing approved sessions must remain valid.
+
+## Shared document program
+
+Socrates parses YAML metadata and Markdown into structured document data before
+validating the schema, normative requirements, record fields, and plan relationships.
+Studio and dotfiles can consume the same JSON result; host adapters remain follow-up work.
+
+```sh
+bun install --frozen-lockfile
+bun src/cli.ts check --spec path/to/spec.md --plan path/to/plan.md --format json
+bun src/cli.ts template spec
+bun src/cli.ts example
+bun src/cli.ts schema
+```
+
+Use one `spec.md` and an optional `plan.md` per selected scope, updated in place.
+No revision numbers or duplicate document snapshots. YAML holds metadata and
+relationships; requirements and decisions remain readable Markdown records.
+See the [document contract and worked examples](references/document-contract.md).
+A structural pass does not establish semantic correctness or authorize execution.
