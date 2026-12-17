@@ -1,0 +1,26 @@
+{
+  "name": "@lanej/socrates",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "bun": ">=1.4.5"
+  },
+  "scripts": {
+    "test": "bun test",
+    "check:spec": "openspec validate --specs --strict --no-interactive",
+    "check": "bun run typecheck && bun run test && bun run check:spec",
+    "typecheck": "tsc --noEmit",
+    "build": "bun build --compile src/cli.ts --outfile dist/socrates"
+  },
+  "dependencies": {
+    "commander": "^15.1.0"
+  },
+  "devDependencies": {
+    "@fission-ai/openspec": "2.4.1",
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  },
+  "bin": {
+    "socrates": "./src/cli.ts"
+  }
+}
