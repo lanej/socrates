@@ -16,7 +16,7 @@
 
 **Continuation:** Incorporate the answer and investigate the next consequential gap in the same interview, without asking the operator to invoke another command.
 
-**Durable result:** The [short specification](spec/README.md) records the problem, what success means, the chosen behavior, and its consequential rationale—not this interview.
+**Durable result:** The [proposal](openspec/changes/add-risk-webhooks/proposal.md), [behavior delta](openspec/changes/add-risk-webhooks/specs/parcel-risk/spec.md), and [design decision](openspec/changes/add-risk-webhooks/design.md) preserve the problem, success criteria, proposed behavior and rationale—not this interview. The [current specification](openspec/specs/parcel-risk/spec.md) remains unchanged until the proposed change is accepted, implemented and reconciled.
 
 **Revisit when:** Evidence shows consumers need intermediate score changes, category transitions arrive too late, or existing delivery already meets the outcome.
 

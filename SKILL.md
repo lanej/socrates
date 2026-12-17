@@ -21,7 +21,7 @@ Read the [interrogation contract](references/interrogation.md) when running disc
 
 ## Authoring accepted knowledge
 
-When an outcome deserves publication, write requirements and decisions as **first-class peers**. Requirements say what **MUST**, **MUST NOT**, or **MUST be within a defined bound**; provide a scope, observable pass/fail condition, and units or baseline when relevant. Decisions say what approach was chosen and why. An observation, research task, or "the user selected..." narration is not a design decision. Never duplicate a normative requirement as a second decision, and never present unverified feasibility as settled success. Follow the [publication contract](references/specification.md) for examples.
+When an outcome deserves publication, use the target project's native OpenSpec artifacts (or its established canonical specification system). Write requirements and decisions as **first-class peers**. Requirements say what **MUST**, **MUST NOT**, or **MUST be within a defined bound**; provide a scope, observable pass/fail condition, and units or baseline when relevant. Decisions say what approach was chosen and why. An observation, research task, or "the user selected..." narration is not a design decision. Never duplicate a normative requirement as a second decision, and never present unverified feasibility as settled success. Follow the [publication contract](references/specification.md) and [native OpenSpec tooling contract](references/document-contract.md). Do not create a parallel spec or plan format.
 
 ## Retention
 

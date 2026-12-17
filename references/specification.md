@@ -1,51 +1,40 @@
-# Minimal publication contract
+# Publication contract
 
-The **inquiry** is the product; a specification is one possible durable result. When an outcome materially changes a project's accepted understanding, the **target repository** owns the record. By default use a visible, committed `spec/`; if the project already has an authoritative specification system (such as OpenSpec), reconcile there rather than creating a duplicate source of truth.
+**Socrates owns the inquiry. [OpenSpec](https://openspec.dev/) owns the document format and change lifecycle.** Use ordinary OpenSpec artifacts, not a Socrates-specific syntax. If a project already has another authoritative specification system, reconcile there rather than creating a duplicate one.
 
-## What survives
+## Where knowledge belongs
 
-- **Feature:** A capability and its purpose, only when something is being built or retained.
-- **Requirement:** A falsifiable obligation that states what **MUST** hold or **MUST NOT** occur, or an explicit bound that **MUST** be satisfied. It defines *what*, not the implementation.
-- **Decision:** A consequential choice and the reason for it, including a decision **not** to build. It explains *how or why*, not a duplicate obligation. Preserve a supersession when prior reasoning would otherwise mislead.
-- **Assumption:** An unverified premise that could reverse a meaningful choice; state the invalidating evidence.
-- **Constraint:** A boundary whose violation matters.
+| Native artifact | Socrates guidance |
+| --- | --- |
+| `openspec/changes/<change>/proposal.md` | Investigated problem, why now, observable success, scope and affected capabilities |
+| `specs/<capability>/spec.md` inside a change | Proposed behavioral deltas, using native requirement and scenario headings |
+| `design.md` | Consequential choices, rationale, alternatives, assumptions and reconsideration conditions; omit when none need retention |
+| `tasks.md` | Executable checklist with a meaningful verification for each task; track completion in the native checkboxes |
+| `openspec/specs/<capability>/spec.md` | Current accepted behavior, reconciled by OpenSpec |
+| `openspec/changes/archive/` | Native archive of completed changes, including consequential design rationale |
 
-These are concepts, **not mandatory files**. A small change or no-build decision may fit in one Markdown document. Use stable IDs when records are linked elsewhere; preserve existing IDs. Do not create empty records, pad templates, narrate the conversation, or reproduce implementation details readily discoverable in code.
+Read the existing specification before writing a delta. Use the native change metadata, templates, capability paths and ADDED/MODIFIED/REMOVED/RENAMED sections. Preserve requirement names unless using OpenSpec's rename operation. Do not use unrelated IDs, new mandatory metadata, hidden markers or a second copy of the spec or task list.
 
 ## Requirements and decisions are peers
 
-A **requirement** is a testable predicate over an identified subject and situation. Write it with normative language: **MUST** behave a certain way, **MUST NOT** allow a forbidden outcome, or **MUST** stay within a specific bound. State the applicability, observable property, and units or comparison baseline where they change meaning. Its acceptance check must be capable of **failing**; name a counterexample or observable failure, not merely "verify it works." Do not invent a threshold or promise feasibility before measuring it—record an unresolved hypothesis and the test when necessary.
+A **requirement** is a testable predicate about an identified subject and situation. Use MUST/MUST NOT (native SHALL/SHALL NOT is equivalent) and define applicability, units and comparison baseline when consequential. Write at least one native scenario with a WHEN or GIVEN trigger and THEN outcome; include negative or boundary cases when necessary. A meaningful scenario can fail. Do not turn a proposed mechanism into a behavioral obligation unless the mechanism is itself a required constraint.
 
-A **decision** records a consequential alternative selected, the evidence or tradeoff behind the choice, and when to reconsider it. Record the choice as an autonomous statement (e.g. "Retain the current constructor as fallback"), **not** "the user selected X," "Socrates proposed Y," or an audit of prompts. A statement starting "Observed" is evidence, not a decision. A duplicated requirement is not a second decision. Attribution is relevant only where it establishes genuine authority; keep that provenance in evidence or approval records rather than making it the rationale.
+A **decision** records a consequential choice, the evidence or tradeoff behind it, and when to reconsider it. In the native design's Decisions section, state the choice as an autonomous statement, not "the user selected X" or a transcript. A decision is not a restated requirement or an observation. Preserve supersession where earlier reasoning could mislead.
 
-**Requirements and decisions have equal authority as named records**, even if they are stored in different files. Neither contains nor replaces the other. Both can reference the same problem; cite relationships rather than repeating the same rule. An unknown observation or experiment belongs in research/progress evidence until it is established.
+An **assumption** is an unverified premise that might reverse a meaningful choice. Record the evidence that would invalidate it, next to the dependent decision. A constraint belongs in a behavioral spec only when it is an obligation; implementation constraints belong in the design.
 
-A concise example (the intended behavior is independent of its chosen mechanism):
+Requirements and decisions are independent first-class knowledge despite living in different artifacts. They can refer to the same problem without duplicating each other. Use ordinary Markdown links when a cross-reference earns its maintenance cost. Do not create a second mapping graph or require identifiers for unreferenced records.
 
-- **R1 — Notify actionable changes:** For an eligible parcel, the notification mechanism **MUST** report a transition between risk categories with the previous and new categories. A synthetic transition that produces no notification falsifies R1.
-- **R2 — Suppress irrelevant recalculations:** The mechanism **MUST NOT** notify a subscriber when its actionable category remains unchanged. An event emitted on a score-only update falsifies R2.
-- **D1 — Use category-transition webhooks:** Prefer webhooks over per-score emissions because the assumed consumer action depends on category changes. Revisit if actual consumer behavior or delivery latency contradicts that assumption.
+## Proportional outcomes
 
-## Example
+- **Proceed / change course:** Use a native OpenSpec change. If externally observable behavior changes, write the affected capability deltas. For a refactor with no spec-level changes, use native `skip_specs: true`; don't invent requirements.
+- **No change:** Do not manufacture a change, spec or tasks. If the decision is worth retaining, use the project's existing decision-record convention (or a concise, reviewed decision note when none exists). No mandatory Socrates decision directory.
+- **Defer:** Keep the uncertainty and next evidence in working state unless a durable decision note is materially useful. Do not present a hypothesis as an accepted requirement.
 
-A small capability should usually need only one document:
+An accepted proposal is not an implemented behavior. Reconcile and archive through OpenSpec after the work and verification, under the repository's normal review policy. Preserve existing archived rationale rather than overwriting history. Neither approval of a direction nor successful validation grants execution authority.
 
-```text
-spec/
-  README.md    # Capability, requirement, and material decision in one place
-```
+Disposable research scripts, temporary fixtures, transcripts, raw experiment output, and private execution state are not published knowledge. Preserve the necessary finding and provenance; promote an experiment to a maintained test only via an authorized change.
 
-See the [illustrative interrogation](../examples/parcel-risk/interrogation.md) and its [single-file published result](../examples/parcel-risk/spec/README.md). Split records into separate files only when independently useful to readers or maintainers.
+See the [worked OpenSpec change](../examples/parcel-risk/openspec/changes/add-risk-webhooks/proposal.md) and the [native tooling contract](document-contract.md).
 
-## Rules
-
-1. **Current contract:** Requirements are normative, scoped, and falsifiable; implementation choices are not substituted for properties. Distinguish planned from implemented behavior where confusion would matter.
-2. **Historical rationale:** Preserve only consequential choices and assumptions costly to rediscover. Decisions explain alternatives and rationale, never rephrase requirements or narrate who picked an option. Supersede consequential decisions rather than rewriting history.
-3. **Grounded evidence:** Separate observed facts, explicit choices, and unverified inferences; do not promote provisional thinking into accepted policy.
-4. **Reconciliation:** Read the existing specification first. Make the minimum delta rather than cloning a parallel set of documents.
-5. **Independence:** Published knowledge must stand without Socrates, its session storage, or the original conversation.
-6. **Authority:** Commit through the target's normal review policy; accepting a direction does not by itself authorize code execution or merging.
-
-Disposable research scripts, temporary fixtures, raw experiment output, transcript archives, worker tasks, plans, scoring matrices, and exhaustive alternatives are **not** specification requirements. Preserve the *finding and necessary provenance*, not the experiment's files; promote an experiment to a maintained test only through an explicit reviewed change. The [structural checker](../scripts/check-spec.ts) validates file links and stable identifiers but cannot establish semantic sufficiency or authorization.
-
-**Delete any sentence whose absence would not make a future misunderstanding or a worse decision more likely.**
+**Editorial test:** Would deleting this statement materially increase the chance of misunderstanding or a worse decision? If not, delete it.
